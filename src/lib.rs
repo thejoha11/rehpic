@@ -52,6 +52,9 @@ impl Cipher {
             let mut new_new_text = Vec::new();
             for  mut c in new_text {
                 c += shift - 1;
+                while c > 26 {
+                    c -= 26;
+                }
                 new_new_text.push(ALPHABET[c as usize]);
             }
             self.text = new_new_text.into_iter().collect();
@@ -100,10 +103,10 @@ mod tests {
     #[test]
     fn encrypt_ca_test() {
         let mut c = Cipher::new(String::from("moin"), CipherType::Plain);
-        match c.encrypt_ca(3) {
+        match c.encrypt_ca(20) {
             Ok(_) => println!("Success!"),
             Err(e) => println!("Error! {}", e)
         };
-        assert_eq!(c.text, String::from("prlq"));
+        assert_eq!(c.text, String::from("gich"));
     }
 }
