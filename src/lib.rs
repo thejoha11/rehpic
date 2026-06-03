@@ -69,6 +69,7 @@ impl Cipher {
                     }
                 }
                 self.text = new_new_text.into_iter().collect();
+                self.ciphertype = CipherType::Caesar;
                 Ok(())
             } else {
                 Err("Shift must be between 1 and 26".into())
@@ -76,7 +77,28 @@ impl Cipher {
         } else {
             Err("Can only encrypt plaintext".into())
         }
-    }                                                      }
+    }
+
+    pub fn encrypt_at(&mut self) -> Result<(), Box<dyn Error>> {
+        if self.ciphertype == CipherType::Plain {
+            let new_text = self.get_as_u8()?;
+            let mut new_new_text = Vec::new();
+            for  mut c in new_text {
+                if c != 0 {
+                    c = 26 - c;
+                    new_new_text.push(ALPHABET[c as usize]);
+                } else {
+                    new_new_text.push(' ');
+                }
+            }
+            self.text = new_new_text.into_iter().collect();
+            self.ciphertype = CipherType::Atbash;
+            Ok(())
+        } else {
+            Err("Can only encrypt plaintext".into())
+        }
+    }
+}
 
 /*
 =====Tests=====
@@ -122,5 +144,15 @@ mod tests {
             Err(e) => println!("Error! {}", e)
         };
         assert_eq!(c.text, String::from("gich  qcy aybnm"));
+    }
+
+    #[test]
+    fn encrypt_at_test() {
+        let mut c = Cipher::new(String::from("Moin"), CipherType::Plain);
+        match c.encrypt_at() {
+            Ok(_) => println!("Success!"),
+            Err(e) => println!("Error! {}", e)
+        };
+        assert_eq!(c.text, String::from("nlrm"));
     }
 }
