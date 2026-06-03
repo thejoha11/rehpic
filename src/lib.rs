@@ -51,11 +51,15 @@ impl Cipher {
             let new_text = self.get_as_u8()?;
             let mut new_new_text = Vec::new();
             for  mut c in new_text {
-                c += shift - 1;
-                while c > 26 {
-                    c -= 26;
+                if c != 0 {
+                    c += shift - 1;
+                    while c > 25 {
+                        c -= 26;
+                    }
+                    new_new_text.push(ALPHABET[c as usize]);
+                } else {
+                    new_new_text.push(' ');
                 }
-                new_new_text.push(ALPHABET[c as usize]);
             }
             self.text = new_new_text.into_iter().collect();
             Ok(())
@@ -82,31 +86,31 @@ mod tests {
 
     #[test]
     fn get_as_u8_test() {
-        let mut c = Cipher::new(String::from("moin"), CipherType::Plain);
+        let mut c = Cipher::new(String::from("moin, "), CipherType::Plain);
         let vec: Vec<u8> = match c.get_as_u8() {
                 Ok(v) => v,
                 Err(_) => vec!(0)
         };
-        assert_eq!(vec, vec!(13, 15, 9, 14));
+        assert_eq!(vec, vec!(13, 15, 9, 14, 0, 0));
     }
 
     #[test]
     fn encrypt_a1_test() {
-        let mut c = Cipher::new(String::from("moin"), CipherType::Plain);
+        let mut c = Cipher::new(String::from("moin "), CipherType::Plain);
         match c.encrypt_a1() {
             Ok(_) => println!("Success!"),
             Err(e) => println!("Error! {}", e)
         };
-        assert_eq!(c.text, String::from("1315914"));
+        assert_eq!(c.text, String::from("13159140"));
     }
 
     #[test]
     fn encrypt_ca_test() {
-        let mut c = Cipher::new(String::from("moin"), CipherType::Plain);
+        let mut c = Cipher::new(String::from("moin, wie gehts"), CipherType::Plain);
         match c.encrypt_ca(20) {
             Ok(_) => println!("Success!"),
             Err(e) => println!("Error! {}", e)
         };
-        assert_eq!(c.text, String::from("gich"));
+        assert_eq!(c.text, String::from("gich  qcy aybnm"));
     }
 }
