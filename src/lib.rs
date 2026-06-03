@@ -29,6 +29,7 @@ impl Cipher {
     fn get_as_u8(&mut self) -> Result<Vec<u8>,Box<dyn Error>> {
         let mut new_text = Vec::new();
         if self.text.is_ascii() {
+            self.text = self.text.to_ascii_lowercase();
             for c in self.text.chars() {
                 new_text.push(match ALPHABET.binary_search(&c) {
                         Ok(num) => num as u8 + 1,
@@ -42,29 +43,38 @@ impl Cipher {
     }
 
     pub fn encrypt_a1(&mut self) -> Result<(), Box<dyn Error>> {
-        self.text = self.get_as_u8()?.iter().map(|n| n.to_string()).collect::<String>();
-        Ok(())
+        if self.ciphertype == CipherType::Plain {
+            self.text = self.get_as_u8()?.iter().map(|n| n.to_string()).collect::<String>();
+            self.ciphertype = CipherType::A1Z26;
+            Ok(())
+        } else {
+            Err("Can only encrypt plaintext".into())
+        }
     }
 
     pub fn encrypt_ca(&mut self, shift: u8) -> Result<(), Box<dyn Error>> {
-        if shift <= 26 {
-            let new_text = self.get_as_u8()?;
-            let mut new_new_text = Vec::new();
-            for  mut c in new_text {
-                if c != 0 {
-                    c += shift - 1;
-                    while c > 25 {
-                        c -= 26;
+        if self.ciphertype == CipherType::Plain {
+            if shift <= 26 {
+                let new_text = self.get_as_u8()?;
+                let mut new_new_text = Vec::new();
+                for  mut c in new_text {
+                    if c != 0 {
+                        c += shift - 1;
+                        while c > 25 {
+                            c -= 26;
+                        }
+                        new_new_text.push(ALPHABET[c as usize]);
+                    } else {
+                        new_new_text.push(' ');
                     }
-                    new_new_text.push(ALPHABET[c as usize]);
-                } else {
-                    new_new_text.push(' ');
                 }
+                self.text = new_new_text.into_iter().collect();
+                Ok(())
+            } else {
+                Err("Shift must be between 1 and 26".into())
             }
-            self.text = new_new_text.into_iter().collect();
-            Ok(())
         } else {
-            Err("Shift must be between 1 and 26".into())
+            Err("Can only encrypt plaintext".into())
         }
     }                                                      }
 
@@ -86,7 +96,7 @@ mod tests {
 
     #[test]
     fn get_as_u8_test() {
-        let mut c = Cipher::new(String::from("moin, "), CipherType::Plain);
+        let mut c = Cipher::new(String::from("Moin, "), CipherType::Plain);
         let vec: Vec<u8> = match c.get_as_u8() {
                 Ok(v) => v,
                 Err(_) => vec!(0)
@@ -96,7 +106,7 @@ mod tests {
 
     #[test]
     fn encrypt_a1_test() {
-        let mut c = Cipher::new(String::from("moin "), CipherType::Plain);
+        let mut c = Cipher::new(String::from("Moin "), CipherType::Plain);
         match c.encrypt_a1() {
             Ok(_) => println!("Success!"),
             Err(e) => println!("Error! {}", e)
@@ -106,7 +116,7 @@ mod tests {
 
     #[test]
     fn encrypt_ca_test() {
-        let mut c = Cipher::new(String::from("moin, wie gehts"), CipherType::Plain);
+        let mut c = Cipher::new(String::from("Moin, wie gehts"), CipherType::Plain);
         match c.encrypt_ca(20) {
             Ok(_) => println!("Success!"),
             Err(e) => println!("Error! {}", e)
