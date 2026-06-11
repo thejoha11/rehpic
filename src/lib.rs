@@ -28,75 +28,77 @@ impl Cipher {
 
     fn get_as_u8(&mut self) -> Result<Vec<u8>,Box<dyn Error>> {
         let mut new_text = Vec::new();
-        if self.text.is_ascii() {
-            self.text = self.text.to_ascii_lowercase();
-            for c in self.text.chars() {
-                new_text.push(match ALPHABET.binary_search(&c) {
-                        Ok(num) => num as u8 + 1,
-                        Err(_) => 0
-                });
-            }
-            Ok(new_text)
-        } else {
-            Err("String must be ASCII".into())
+        if self.text.is_ascii() == false {
+            return Err("String must be ASCII".into());
         }
+        self.text = self.text.to_ascii_lowercase();
+        for c in self.text.chars() {
+            new_text.push(match ALPHABET.binary_search(&c) {
+                    Ok(num) => num as u8 + 1,
+                    Err(_) => 0
+            });
+        }
+        Ok(new_text)
     }
 
     pub fn encrypt_a1(&mut self) -> Result<(), Box<dyn Error>> {
-        if self.ciphertype == CipherType::Plain {
-            self.text = self.get_as_u8()?.iter().map(|n| n.to_string()).collect::<String>();
-            self.ciphertype = CipherType::A1Z26;
-            Ok(())
-        } else {
-            Err("Can only encrypt plaintext".into())
+        if self.ciphertype != CipherType::Plain {
+            return Err("Can only encrypt plaintext".into());
         }
+        self.text = self.get_as_u8()?.iter().map(|n| n.to_string()).collect::<String>();
+        self.ciphertype = CipherType::A1Z26;
+        Ok(())
     }
 
     pub fn encrypt_ca(&mut self, shift: u8) -> Result<(), Box<dyn Error>> {
-        if self.ciphertype == CipherType::Plain {
-            if shift <= 26 {
-                let new_text = self.get_as_u8()?;
-                let mut new_new_text = Vec::new();
-                for  mut c in new_text {
-                    if c != 0 {
-                        c += shift - 1;
-                        while c > 25 {
-                            c -= 26;
-                        }
-                        new_new_text.push(ALPHABET[c as usize]);
-                    } else {
-                        new_new_text.push(' ');
-                    }
-                }
-                self.text = new_new_text.into_iter().collect();
-                self.ciphertype = CipherType::Caesar;
-                Ok(())
-            } else {
-                Err("Shift must be between 1 and 26".into())
-            }
-        } else {
-            Err("Can only encrypt plaintext".into())
+        if self.ciphertype != CipherType::Plain {
+            return Err("Can only encrypt plaintext".into());
         }
+        if shift > 26 {
+            return Err("Shift must be between 1 and 26".into());
+        }
+        let new_text = self.get_as_u8()?;
+        let mut new_new_text = Vec::new();
+        for  mut c in new_text {
+            if c != 0 {
+                c += shift - 1;
+                while c > 25 {
+                    c -= 26;
+                }
+                new_new_text.push(ALPHABET[c as usize]);
+            } else {
+                new_new_text.push(' ');
+            }
+        }
+        self.text = new_new_text.into_iter().collect();
+        self.ciphertype = CipherType::Caesar;
+        Ok(())
     }
 
     pub fn encrypt_at(&mut self) -> Result<(), Box<dyn Error>> {
-        if self.ciphertype == CipherType::Plain {
-            let new_text = self.get_as_u8()?;
-            let mut new_new_text = Vec::new();
-            for  mut c in new_text {
-                if c != 0 {
-                    c = 26 - c;
-                    new_new_text.push(ALPHABET[c as usize]);
-                } else {
-                    new_new_text.push(' ');
-                }
-            }
-            self.text = new_new_text.into_iter().collect();
-            self.ciphertype = CipherType::Atbash;
-            Ok(())
-        } else {
-            Err("Can only encrypt plaintext".into())
+        if self.ciphertype != CipherType::Plain {
+            return Err("Can only encrypt plaintext".into());
         }
+        let new_text = self.get_as_u8()?;
+        let mut new_new_text = Vec::new();
+        for  mut c in new_text {
+            if c != 0 {
+                c = 26 - c;
+                new_new_text.push(ALPHABET[c as usize]);
+            } else {
+                new_new_text.push(' ');
+            }
+        }
+        self.text = new_new_text.into_iter().collect();
+        self.ciphertype = CipherType::Atbash;
+        Ok(())
+    }
+
+    pub fn encrypt_vi(&mut self, ) -> Result<(), Box<dyn Error>> {
+        if self.ciphertype != CipherType::Plain {
+            return Err("Can only encrypt plaintext".into());
+        }
+        Ok(())
     }
 }
 
