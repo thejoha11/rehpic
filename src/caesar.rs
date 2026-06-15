@@ -18,6 +18,10 @@ pub fn encrypt(mut text: String, shift: u8) -> Result<String, Box<dyn Error>> {
         .collect();
     Ok(text)
 }
+
+pub fn decrypt(text: String, shift: u8) -> Result<String, Box<dyn Error>> {
+    encrypt(text, 26 - shift)
+}
 /*
 =====Tests=====
 */
@@ -33,5 +37,15 @@ mod tests {
             Err(ref e) => println!("Error! {}", e)
         };
         assert_eq!(text.unwrap(), String::from("gich, qcy aybnm"));
+    }
+
+    #[test]
+    fn decrypt_test() {
+        let text = decrypt(String::from("gich, qcy aybnm"), 20);
+        match text {
+            Ok(_) => println!("Success!"),
+            Err(ref e) => println!("Error! {}", e)
+        };
+        assert_eq!(text.unwrap(), String::from("moin, wie gehts"));
     }
 }
