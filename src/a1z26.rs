@@ -12,7 +12,11 @@ pub fn encrypt(mut text: String, seperator: char) -> Result<String, Box<dyn Erro
 }
 
 pub fn decrypt(mut text: String, seperator: char) -> Result<String, Box<dyn Error>> {
-    let mut new_text = text.split(seperator);
+    text = text.split(seperator)
+        .map(|c| match c.parse::<u8>() {
+                Ok(num) => ALPHABET[(num - 1) as usize].to_string(),
+                Err(_) => (*c).to_string()
+            }).collect();
     Ok(text)
 }
 /*
@@ -24,11 +28,21 @@ mod tests {
 
     #[test]
     fn encrypt_test() {
-        let text = encrypt(String::from("Moin!"), '|');
+        let text = encrypt(String::from("Moin! "), '|');
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e)
         };
-        assert_eq!(text.unwrap(), String::from("13|15|9|14|!"));
+        assert_eq!(text.unwrap(), String::from("13|15|9|14|! "));
+    }
+
+    #[test]
+    fn decrypt_test() {
+        let text = decrypt(String::from("13|15|9|14|! "), '|');
+        match text {
+            Ok(_) => println!("Success!"),
+            Err(ref e) => println!("Error! {}", e)
+        };
+        assert_eq!(text.unwrap(), String::from("moin! "));
     }
 }

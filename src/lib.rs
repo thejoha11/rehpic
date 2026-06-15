@@ -6,16 +6,15 @@ mod caesar;
 mod vigenere;
 
 fn get_as_u8(text: String) -> Result<Vec<u8>,Box<dyn Error>> {
-    let mut new_text = Vec::new();
     if text.is_ascii() == false {
         return Err("String must be ASCII".into());
     }
-    for c in text.to_ascii_lowercase().chars() {
-        new_text.push(match ALPHABET.binary_search(&c) {
+    let new_text = text.to_ascii_lowercase()
+        .chars()
+        .map(|c| match ALPHABET.binary_search(&c) {
                 Ok(num) => num as u8 + 1,
                 Err(_) => c as u8
-        });
-    }
+        }).collect::<Vec<u8>>();
     Ok(new_text)
 }
 
