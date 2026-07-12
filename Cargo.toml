@@ -2,3 +2,5 @@
 name = "rust_cipher"
 version = "0.1.0"
 edition = "2024"
+description = "Utilities for A1Z26, Atbash, Caesar and Vigenere ciphers."
+license = "MIT"
