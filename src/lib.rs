@@ -1,24 +1,68 @@
+//!Utilities for ciphers.
+//!
+//!A library to encrypt & decrypt simple ciphers like [A1z26](a1z26), [Atbash](atbash), [Caesar](caesar) or [Vigenere](vigenere).
+//!Each cipher is implemented as a separate module containing functions to encrypt & decrypt plaintext into/out of
+//!the corresponding ciphertext.
+//!
+//!# Examples
+//!```
+//!//Import this crate.
+//!use rust_cipher::*;
+//!
+//!//Main function so you can try this example yourself.
+//!fn main() {
+//!
+//!//Encrypt plaintext using the Caesar cipher with a shift of 3.
+//!    let ciphertext = caesar::encrypt(String::from("use this library for ciphers!"), 3).unwrap();
+//!
+//!//Outputs: "xvh wklv oleudub iru flskhuv!".
+//!    println!("{}", ciphertext);
+//!
+//!//Decrypt ciphertext back to plaintext.
+//!    let plaintext = caesar::decrypt(ciphertext, 3).unwrap();
+//!
+//!//Outputs: "use this library for ciphers!".
+//!    println!("{}", plaintext);
+//!}
+//!```
+//!# Implementation
+//!The encrypt/decrypt process for most functions works by converting every letter into
+//!its corresponding position in the alphabet or if the character isn't a letter into their [ASCII](https://en.wikipedia.org/wiki/ASCII)
+//!value. After said procedure ciphering is performed on the numbers which are then turned back
+//!into plain- or ciphertext. For this reason, the passed in text must consist of ASCII characters.
+//!
+//!When approaching ciphers, one might consider to just use the ASCII values for encryption. However I
+//!have decided not to use this implementation and rather opted for a different approach to better preserve
+//!the structure of the original plaintext.
+
+#![warn(missing_docs)]
+
 use std::error::Error;
 
-mod a1z26;
-mod atbash;
-mod caesar;
-mod vigenere;
+pub mod a1z26;
+pub mod atbash;
+pub mod caesar;
+pub mod vigenere;
 
-fn get_as_u8(text: String) -> Result<Vec<u8>,Box<dyn Error>> {
+fn get_as_u8(text: String) -> Result<Vec<u8>, Box<dyn Error>> {
     if text.is_ascii() == false {
         return Err("String must be ASCII".into());
     }
-    let new_text = text.to_ascii_lowercase()
+    let new_text = text
+        .to_ascii_lowercase()
         .chars()
         .map(|c| match ALPHABET.binary_search(&c) {
-                Ok(num) => num as u8 + 1,
-                Err(_) => c as u8
-        }).collect::<Vec<u8>>();
+            Ok(num) => num as u8 + 1,
+            Err(_) => c as u8,
+        })
+        .collect::<Vec<u8>>();
     Ok(new_text)
 }
 
-const ALPHABET: [char; 26] = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+const ALPHABET: [char; 26] = [
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's',
+    't', 'u', 'v', 'w', 'x', 'y', 'z',
+];
 
 /*
 #[derive(PartialEq)]
@@ -69,8 +113,8 @@ mod tests {
     #[test]
     fn get_as_u8_test() {
         let vec: Vec<u8> = match get_as_u8(String::from("Moin, ")) {
-                Ok(v) => v,
-                Err(_) => vec!(0)
+            Ok(v) => v,
+            Err(_) => vec![0],
         };
         assert_eq!(vec, vec!(13, 15, 9, 14, 44, 32));
     }
