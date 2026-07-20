@@ -37,6 +37,10 @@ pub fn decrypt(text: String, shift: u8) -> Result<String, Box<dyn Error>> {
     encrypt(text, 26 - shift)
 }
 
+pub fn brute_force_decrypt(text: String) -> Result<String, Box<dyn Error>> {
+    unimplemented!();
+}
+
 /*
 =====Tests=====
 */
