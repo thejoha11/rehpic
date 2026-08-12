@@ -44,6 +44,14 @@ pub mod atbash;
 pub mod caesar;
 pub mod vigenere;
 
+///Enum to specify what language is used to brute force decrypt a cipher.
+pub enum Language<'a> {
+    ///To decrypt english ciphers.
+    English,
+    ///Provide your on language by giving a path to a list of words.
+    Other(&'a str),
+}
+
 fn get_as_u8(text: String) -> Result<Vec<u8>, Box<dyn Error>> {
     if text.is_ascii() == false {
         return Err("String must be ASCII".into());
@@ -57,6 +65,25 @@ fn get_as_u8(text: String) -> Result<Vec<u8>, Box<dyn Error>> {
         })
         .collect::<Vec<u8>>();
     Ok(new_text)
+}
+
+fn accuracy(text: String, word_list: &Vec<&str>) -> f64 {
+    let mut count = 0.0;
+    let words = text
+        .split(|c| match ALPHABET.binary_search(&c) {
+            Ok(_) => false,
+            Err(_) => true,
+        })
+        .filter(|c| !(*c == ""))
+        .collect::<Vec<&str>>();
+
+    for w in &words {
+        match word_list.binary_search(&w) {
+            Ok(_) => count += 1.0,
+            Err(_) => count += 0.0,
+        }
+    }
+    count / words.len() as f64
 }
 
 const ALPHABET: [char; 26] = [
