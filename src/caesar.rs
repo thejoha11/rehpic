@@ -44,6 +44,10 @@ pub fn decrypt(text: String, shift: u8) -> Result<String, Box<dyn Error>> {
 
 ///Decrypt Caesar cipher by trying every possibility.
 pub fn brute_force_decrypt(text: String, lang: Language) -> Result<u8, Box<dyn Error>> {
+    if !text.is_ascii() {
+        return Err("String must be ASCII".into());
+    }
+
     let l = fs::read_to_string(match lang {
         Language::English => "assets/english_words.txt",
         Language::Other(p) => p,
