@@ -8,8 +8,8 @@ use crate::*;
 ///
 ///This replaces every letter with its corresponding position in the alphabet. Additionally a
 ///separator between each number is defined.
-pub fn encrypt(mut text: String, separator: char) -> Result<String, Box<dyn Error>> {
-    text = get_as_u8(text)?
+pub fn encrypt(text: &str, separator: char) -> Result<String, Box<dyn Error>> {
+    let ciphertext = get_as_u8(text)?
         .iter()
         .map(|n| {
             if *n <= 26 {
@@ -22,7 +22,7 @@ pub fn encrypt(mut text: String, separator: char) -> Result<String, Box<dyn Erro
         })
         .collect::<Vec<_>>()
         .join("");
-    Ok(text)
+    Ok(ciphertext)
 }
 
 ///Decrypt A1Z26 ciphers into plaintext.
@@ -54,7 +54,7 @@ mod tests {
 
     #[test]
     fn encrypt_test() {
-        let text = encrypt(String::from("Moin! "), '|');
+        let text = encrypt("Moin! ", '|');
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e),

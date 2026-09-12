@@ -10,35 +10,32 @@ use crate::*;
 ///
 ///The function takes the plaintext as well as a shift value between 1 and 26 as arguments. Plaintext is
 ///ciphered by shifting every letter forward by the specified amount in the alphabet.
-pub fn encrypt(mut text: String, shift: u8) -> Result<String, Box<dyn Error>> {
+pub fn encrypt(text: &str, shift: u8) -> Result<String, Box<dyn Error>> {
     if shift > 26 {
-        return Err("Shift must be between 1 and 26".into());
+        return Err("Shift must be between 0 and 26".into());
+    }
+    if !text.is_ascii() {
+        return Err("text must be ASCII".into());
     }
     if shift == 0 {
-        return Ok(text);
+        return Ok(String::from(text));
     }
-    text = get_as_u8(text)?
-        .iter_mut()
-        .map(|c| {
-            if *c <= 26 {
-                *c += shift - 1;
-                if *c > 25 {
-                    *c -= 26;
-                }
-                return ALPHABET[*c as usize];
-            } else {
-                return *c as char;
-            }
+    let ciphertext = text
+        .chars()
+        .map(|c| match c {
+            'a'..='z' => (((c as u8 - b'a' + shift) % 26) + b'a') as char,
+            'A'..='Z' => (((c as u8 - b'A' + shift) % 26) + b'A') as char,
+            _ => c,
         })
         .collect();
-    Ok(text)
+    Ok(ciphertext)
 }
 
 ///Decrypt Caesar cipher into plaintext.
 ///
 ///The function takes the ciphertext as well as a number between 1 and 26 as arguments. It behaves
 ///similarly to encrypting, but shifts letters backwards.
-pub fn decrypt(text: String, shift: u8) -> Result<String, Box<dyn Error>> {
+pub fn decrypt(text: &str, shift: u8) -> Result<String, Box<dyn Error>> {
     encrypt(text, 26 - shift)
 }
 
@@ -62,7 +59,7 @@ pub fn brute_force_decrypt(text: String, lang: Language) -> Result<u8, Box<dyn E
     let (shift, _) = (1..=26)
         .into_iter()
         .map(|s| {
-            let acc = accuracy(decrypt(text.clone(), s).unwrap(), &language);
+            let acc = accuracy(decrypt(&text, s).unwrap(), &language);
             (s, acc)
         })
         .reduce(|acc, e| if acc.1 >= e.1 { acc } else { e })
@@ -80,22 +77,22 @@ mod tests {
 
     #[test]
     fn encrypt_test() {
-        let text = encrypt(String::from("Moin, wie gehts"), 20);
+        let text = encrypt("Moin, wie gehts", 20);
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e),
         };
-        assert_eq!(text.unwrap(), String::from("gich, qcy aybnm"));
+        assert_eq!(text.unwrap(), String::from("Gich, qcy aybnm"));
     }
 
     #[test]
     fn decrypt_test() {
-        let text = decrypt(String::from("gich, qcy aybnm"), 20);
+        let text = decrypt("Gich, qcy aybnm", 20);
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e),
         };
-        assert_eq!(text.unwrap(), String::from("moin, wie gehts"));
+        assert_eq!(text.unwrap(), String::from("Moin, wie gehts"));
     }
 
     #[test]

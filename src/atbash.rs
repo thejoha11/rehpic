@@ -7,21 +7,20 @@ use crate::*;
 ///Encrypt plaintext using Atbash.
 ///
 ///Substitutes every letter with its opposite in the alphabet. For example, "Hello"
-///becomes "svool".
-pub fn encrypt(mut text: String) -> Result<String, Box<dyn Error>> {
-    text = get_as_u8(text)?
-        .iter_mut()
-        .map(|c| {
-            if *c <= 26 {
-                *c = 26 - *c;
-                return ALPHABET[*c as usize];
-            } else {
-                return *c as char;
-            }
+///becomes "Svool".
+pub fn encrypt(text: &str) -> Result<String, Box<dyn Error>> {
+    if !text.is_ascii() {
+        return Err("String must be ASCII".into());
+    }
+    let ciphertext = text
+        .chars()
+        .map(|c| match c {
+            'a'..='z' => (b'a' + 25 - (c as u8 - b'a')) as char,
+            'A'..='Z' => (b'A' + 25 - (c as u8 - b'A')) as char,
+            _ => c,
         })
-        .into_iter()
         .collect();
-    Ok(text)
+    Ok(ciphertext)
 }
 
 ///Decrypt Atbash ciphers into plaintext.
@@ -29,7 +28,7 @@ pub fn encrypt(mut text: String) -> Result<String, Box<dyn Error>> {
 ///Atbash ciphers are reversible meaning that running encrypt on the ciphertext will decrypt it.
 ///The decrypt function does exactly that internally. This is why simplie calling encrypt again also
 ///works.
-pub fn decrypt(text: String) -> Result<String, Box<dyn Error>> {
+pub fn decrypt(text: &str) -> Result<String, Box<dyn Error>> {
     encrypt(text)
 }
 /*
@@ -41,21 +40,21 @@ mod tests {
 
     #[test]
     fn encrypt_test() {
-        let text = encrypt(String::from("Moin! Wie gehts?"));
+        let text = encrypt("Moin! Wie gehts?");
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e),
         };
-        assert_eq!(text.unwrap(), String::from("nlrm! drv tvsgh?"));
+        assert_eq!(text.unwrap(), String::from("Nlrm! Drv tvsgh?"));
     }
 
     #[test]
     fn decrypt_test() {
-        let text = decrypt(String::from("nlrm! drv tvsgh?"));
+        let text = decrypt("Nlrm! Drv tvsgh?");
         match text {
             Ok(_) => println!("Success!"),
             Err(ref e) => println!("Error! {}", e),
         };
-        assert_eq!(text.unwrap(), String::from("moin! wie gehts?"));
+        assert_eq!(text.unwrap(), String::from("Moin! Wie gehts?"));
     }
 }

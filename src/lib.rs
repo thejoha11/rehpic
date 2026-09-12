@@ -13,13 +13,13 @@
 //!fn main() {
 //!
 //!//Encrypt plaintext using the Caesar cipher with a shift of 3.
-//!    let ciphertext = caesar::encrypt(String::from("use this library for ciphers!"), 3).unwrap();
+//!    let ciphertext = caesar::encrypt("use this library for ciphers!", 3).unwrap();
 //!
 //!//Outputs: "xvh wklv oleudub iru flskhuv!".
 //!    println!("{}", ciphertext);
 //!
 //!//Decrypt ciphertext back to plaintext.
-//!    let plaintext = caesar::decrypt(ciphertext, 3).unwrap();
+//!    let plaintext = caesar::decrypt(&ciphertext, 3).unwrap();
 //!
 //!//Outputs: "use this library for ciphers!".
 //!    println!("{}", plaintext);
@@ -52,7 +52,7 @@ pub enum Language<'a> {
     Other(&'a str),
 }
 
-fn get_as_u8(text: String) -> Result<Vec<u8>, Box<dyn Error>> {
+fn get_as_u8(text: &str) -> Result<Vec<u8>, Box<dyn Error>> {
     if text.is_ascii() == false {
         return Err("String must be ASCII".into());
     }
@@ -139,7 +139,7 @@ mod tests {
 
     #[test]
     fn get_as_u8_test() {
-        let vec: Vec<u8> = match get_as_u8(String::from("Moin, ")) {
+        let vec: Vec<u8> = match get_as_u8("Moin, ") {
             Ok(v) => v,
             Err(_) => vec![0],
         };
