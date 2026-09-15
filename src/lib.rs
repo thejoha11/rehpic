@@ -69,6 +69,7 @@ fn get_as_u8(text: &str) -> Result<Vec<u8>, Box<dyn Error>> {
 
 fn accuracy(text: String, word_list: &Vec<&str>) -> f64 {
     let mut count = 0.0;
+    let text = text.to_ascii_lowercase();
     let words = text
         .split(|c| match ALPHABET.binary_search(&c) {
             Ok(_) => false,
@@ -125,6 +126,7 @@ impl Cipher {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     /*
     #[test]
@@ -139,10 +141,20 @@ mod tests {
 
     #[test]
     fn get_as_u8_test() {
-        let vec: Vec<u8> = match get_as_u8("Moin, ") {
-            Ok(v) => v,
-            Err(_) => vec![0],
-        };
+        let vec: Vec<u8> = get_as_u8("Moin, ").unwrap();
         assert_eq!(vec, vec!(13, 15, 9, 14, 44, 32));
+    }
+
+    #[test]
+    fn accuracy_test() {
+        let l = fs::read_to_string("assets/english_words.txt").unwrap();
+
+        let mut language = Vec::new();
+        for w in l.lines() {
+            w.to_string();
+            language.push(w);
+        }
+        let acc = accuracy(String::from("We are cool!"), &language);
+        assert_eq!(acc, 1.0);
     }
 }

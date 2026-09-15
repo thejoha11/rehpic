@@ -41,20 +41,12 @@ mod tests {
     #[test]
     fn encrypt_test() {
         let text = encrypt("Moin! Wie gehts?");
-        match text {
-            Ok(_) => println!("Success!"),
-            Err(ref e) => println!("Error! {}", e),
-        };
         assert_eq!(text.unwrap(), String::from("Nlrm! Drv tvsgh?"));
     }
 
     #[test]
     fn decrypt_test() {
         let text = decrypt("Nlrm! Drv tvsgh?");
-        match text {
-            Ok(_) => println!("Success!"),
-            Err(ref e) => println!("Error! {}", e),
-        };
         assert_eq!(text.unwrap(), String::from("Moin! Wie gehts?"));
     }
 }

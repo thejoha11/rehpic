@@ -55,20 +55,12 @@ mod tests {
     #[test]
     fn encrypt_test() {
         let text = encrypt("Moin! ", '|');
-        match text {
-            Ok(_) => println!("Success!"),
-            Err(ref e) => println!("Error! {}", e),
-        };
         assert_eq!(text.unwrap(), String::from("13|15|9|14|! "));
     }
 
     #[test]
     fn decrypt_test() {
         let text = decrypt(String::from("13|15|9|14|32|! "), '|');
-        match text {
-            Ok(_) => println!("Success!"),
-            Err(ref e) => println!("Error! {}", e),
-        };
         assert_eq!(text.unwrap(), String::from("moin32! "));
     }
 }
