@@ -93,51 +93,12 @@ const ALPHABET: [char; 26] = [
 ];
 
 /*
-#[derive(PartialEq)]
-#[derive(Debug)]
-pub enum CipherType {
-        Plain,
-        Caesar,
-        A1Z26,
-        Atbash,
-        Vigenere
-}
-
-
-#[derive(PartialEq)]
-#[derive(Debug)]
-pub struct Cipher {
-        text: String,
-        ciphertype: CipherType
-}
-impl Cipher {
-    pub fn new(t: String, c: CipherType) -> Self {
-        Cipher {
-            text: t,
-            ciphertype: c
-        }
-    }
-}
-*/
-
-/*
 =====Tests=====
 */
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::fs;
-
-    /*
-    #[test]
-    fn create_new() {
-        let c = Cipher {
-                text: String::from("MOIN"),
-                ciphertype: CipherType::Plain
-        };
-        assert_eq!(Cipher::new(String::from("MOIN"),CipherType::Plain),c);
-    }
-    */
 
     #[test]
     fn get_as_u8_test() {
