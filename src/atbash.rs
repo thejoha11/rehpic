@@ -10,7 +10,7 @@ use crate::*;
 ///becomes "Svool".
 pub fn encrypt(text: &str) -> Result<String, Box<dyn Error>> {
     if !text.is_ascii() {
-        return Err("String must be ASCII".into());
+        return Err("text should only contain ASCII charakters".into());
     }
     let ciphertext = text
         .chars()

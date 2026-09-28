@@ -12,10 +12,10 @@ use crate::*;
 ///ciphered by shifting every letter forward by the specified amount in the alphabet.
 pub fn encrypt(text: &str, shift: u8) -> Result<String, Box<dyn Error>> {
     if shift > 26 {
-        return Err("Shift must be between 0 and 26".into());
+        return Err("shift should be between 0 and 26".into());
     }
     if !text.is_ascii() {
-        return Err("text must be ASCII".into());
+        return Err("text should only contain ASCII charakters".into());
     }
     if shift == 0 {
         return Ok(String::from(text));
@@ -42,7 +42,7 @@ pub fn decrypt(text: &str, shift: u8) -> Result<String, Box<dyn Error>> {
 ///Decrypt Caesar cipher by trying every possibility.
 pub fn brute_force_decrypt(text: String, lang: Language) -> Result<u8, Box<dyn Error>> {
     if !text.is_ascii() {
-        return Err("String must be ASCII".into());
+        return Err("text should only contain ASCII charakters".into());
     }
 
     let l = fs::read_to_string(match lang {

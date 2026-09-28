@@ -54,7 +54,7 @@ pub enum Language<'a> {
 
 fn get_as_u8(text: &str) -> Result<Vec<u8>, Box<dyn Error>> {
     if text.is_ascii() == false {
-        return Err("String must be ASCII".into());
+        return Err("text should only contain ASCII charakters".into());
     }
     let new_text = text
         .to_ascii_lowercase()

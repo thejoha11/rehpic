@@ -12,6 +12,9 @@ use std::fs;
 ///a Caesar cipher whose shift is determined by the corresponding letter of the key.
 ///The key is rotated for each letter.
 pub fn encrypt(text: &str, key: &str) -> Result<String, Box<dyn Error>> {
+    if !text.is_ascii() {
+        return Err("text should only contain ASCII charakters".into());
+    }
     let key = get_as_u8(&key.to_ascii_lowercase())?;
     if key.iter().any(|x| *x > 26) {
         return Err("key should only contain alphabetic charakters".into());
@@ -47,6 +50,9 @@ pub fn encrypt(text: &str, key: &str) -> Result<String, Box<dyn Error>> {
 ///The function takes the ciphertext as well as a key consisting of alphabetic characters. Decrypting works the same as
 ///encryption, but shifts in the opposite direction.
 pub fn decrypt(text: &str, key: &str) -> Result<String, Box<dyn Error>> {
+    if !text.is_ascii() {
+        return Err("text should only contain ASCII charakters".into());
+    }
     let key = get_as_u8(&key.to_ascii_lowercase())?;
     if key.iter().any(|x| *x > 26) {
         return Err("key should only contain alphabetic charakters".into());
@@ -84,7 +90,10 @@ pub fn brute_force_decrypt(
     lang: Language,
 ) -> Result<String, Box<dyn Error>> {
     if !text.is_ascii() {
-        return Err("String must be ASCII".into());
+        return Err("text should only contain ASCII charakters".into());
+    }
+    if lenght == 0 {
+        return Err("Key lenght should be at least 1".into());
     }
     let text = text.to_ascii_lowercase();
 
@@ -110,7 +119,7 @@ pub fn brute_force_decrypt(
                 })
         })
         .reduce(|acc, e| if acc.1 >= e.1 { acc } else { e })
-        .unwrap_or(("".to_string(), 0.0));
+        .unwrap();
     Ok(combinations)
 }
 
