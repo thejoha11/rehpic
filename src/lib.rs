@@ -25,15 +25,6 @@
 //!    println!("{}", plaintext);
 //!}
 //!```
-//!# Implementation
-//!The encrypt/decrypt process for most functions works by converting every letter into
-//!its corresponding position in the alphabet or if the character isn't a letter into their [ASCII](https://en.wikipedia.org/wiki/ASCII)
-//!value. After said procedure ciphering is performed on the numbers which are then turned back
-//!into plain- or ciphertext. For this reason, the passed in text must consist of ASCII characters.
-//!
-//!When approaching ciphers, one might consider to just use the ASCII values for encryption. However I
-//!have decided not to use this implementation and rather opted for a different approach to better preserve
-//!the structure of the original plaintext.
 
 #![warn(missing_docs)]
 
@@ -49,6 +40,13 @@ pub enum Language<'a> {
     ///To decrypt english ciphers.
     English,
     ///Provide your on language by giving a path to a list of words.
+    ///This list should look something like this:
+    ///```txt
+    ///ant
+    ///boy
+    ///...
+    ///```
+    ///It is important that all words are lowercase and in alphabetical order.
     Other(&'a str),
 }
 
