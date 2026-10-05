@@ -15,7 +15,7 @@ fn main() {
 //Encrypt plaintext using the Caesar cipher with a shift of 3.
     let ciphertext = caesar::encrypt("Use this library for ciphers!", 3).unwrap();
 
-//Outputs: "Uvh wklv oleudub iru flskhuv!".
+//Outputs: "Xvh wklv oleudub iru flskhuv!".
     println!("{}", ciphertext);
 
 //Decrypt ciphertext back to plaintext.
