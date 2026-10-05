@@ -7,7 +7,7 @@ the corresponding ciphertext.
 
 --- 
 ## Examples
-```
+```rs
 //Import this crate.
 use rust_cipher::*;
 //Main function so you can try this example yourself.
@@ -25,14 +25,4 @@ fn main() {
     println!("{}", plaintext);
 }
 ```
----
-## Implementation
-The encrypt/decrypt process for most functions works by converting every letter into
-its corresponding position in the alphabet or if the character isn't a letter into their [ASCII](https://en.wikipedia.org/wiki/ASCII)
-value. After said procedure ciphering is performed on the numbers which are then turned back
-into plain- or ciphertext. For this reason, the passed in text must consist of ASCII characters.
-
-When approaching ciphers, one might consider to just use the ASCII values for encryption. However I
-have decided not to use this implementation and rather opted for a different approach to better preserve
-the structure of the original plaintext.
 
