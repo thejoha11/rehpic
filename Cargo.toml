@@ -7,3 +7,8 @@ license = "MIT"
 
 [dependencies]
 itertools = "0.15.0"
+num = "0.4.3"
+rand = "0.10.4"
+rayon = "1.12.0"
+reikna = "0.12.3"
+slow_primes = "0.1.14"
