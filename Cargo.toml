@@ -3,6 +3,8 @@ name = "rehpic"
 version = "0.1.0"
 edition = "2024"
 description = "Utilities for A1Z26, Atbash, Caesar and Vigenere ciphers."
+repository = "https://github.com/thejoha11/rehpic"
+readme = "README.md"
 license = "MIT"
 
 [dependencies]
