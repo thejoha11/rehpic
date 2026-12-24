@@ -1,6 +1,6 @@
 [package]
 name = "rehpic"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Utilities for A1Z26, Atbash, Caesar and Vigenere ciphers."
 repository = "https://github.com/thejoha11/rehpic"
