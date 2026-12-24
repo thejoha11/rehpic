@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn decrypt_test() {
-        let text = decrypt("ymzdndzwzizdin", 21);
+        let text = decrypt("Gich, qcy aybnm", 20);
         //let text = decrypt("Gich, qcy aybnm", 20);
         assert_eq!(text.unwrap(), String::from("Moin, wie gehts"));
     }

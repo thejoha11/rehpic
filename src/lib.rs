@@ -7,7 +7,7 @@
 //!# Examples
 //!```
 //!//Import this crate.
-//!use rust_cipher::*;
+//!use rehpic::*;
 //!
 //!//Main function so you can try this example yourself.
 //!fn main() {
@@ -33,7 +33,6 @@ use std::error::Error;
 pub mod a1z26;
 pub mod atbash;
 pub mod caesar;
-pub mod rsa;
 pub mod vigenere;
 
 ///Enum to specify what language is used to brute force decrypt a cipher.
