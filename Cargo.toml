@@ -5,7 +5,7 @@ edition = "2024"
 description = "Utilities for A1Z26, Atbash, Caesar and Vigenere ciphers."
 repository = "https://github.com/thejoha11/rehpic"
 readme = "README.md"
-keywords = ["cipher", "caesar", "vigenere", "atbash", "A1Z26"]
+keywords = ["cipher", "caesar", "vigenere", "atbash", "A1Z26", "brute force"]
 license = "MIT"
 
 [dependencies]

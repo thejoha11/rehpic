@@ -84,6 +84,19 @@ pub fn decrypt(text: &str, key: &str) -> Result<String, Box<dyn Error>> {
 }
 
 ///Decrypt Vigenere cipher by trying a set number of possibilities.
+///
+///The function returns the key to decrypt the ciphertext NOT the plaintext. The u8 determines the
+///max lenght up to which possible keys will be tryed. When set to 3 for example the last key it
+///will try is "zzz".
+///
+///### Example
+///```
+///use rehpic::*;
+///
+///let ciphertext = vigenere::decrypt("brute force", "fun").unwrap();
+///
+///let shift = vigenere::brute_force_decrypt(ciphertext, 3, Language::English).unwrap();
+///```
 pub fn brute_force_decrypt(
     text: String,
     lenght: usize,

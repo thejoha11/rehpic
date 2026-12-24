@@ -40,6 +40,17 @@ pub fn decrypt(text: &str, shift: u8) -> Result<String, Box<dyn Error>> {
 }
 
 ///Decrypt Caesar cipher by trying every possibility.
+///
+///The function returns the shift to decrypt the ciphertext NOT the plaintext.
+///
+///### Example
+///```
+///use rehpic::*;
+///
+///let ciphertext = caesar::decrypt("brute force", 6).unwrap();
+///
+///let shift = caesar::brute_force_decrypt(ciphertext, Language::English).unwrap();
+///```
 pub fn brute_force_decrypt(text: String, lang: Language) -> Result<u8, Box<dyn Error>> {
     if !text.is_ascii() {
         return Err("text should only contain ASCII charakters".into());

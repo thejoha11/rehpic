@@ -3,7 +3,8 @@ Utilities for ciphers.
 
 A library to encrypt & decrypt simple ciphers like [A1z26](a1z26), [Atbash](atbash), [Caesar](caesar) or [Vigenere](vigenere).
 Each cipher is implemented as a separate module containing functions to encrypt & decrypt plaintext into/out of
-the corresponding ciphertext.
+the corresponding ciphertext. For Vigenere and Caesar this library additionally provides
+//!functions to brute force decyption.
 
 --- 
 ## Examples
