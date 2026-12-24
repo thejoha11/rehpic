@@ -1,4 +1,4 @@
-# rust_cipher
+# rehpic
 Utilities for ciphers.
 
 A library to encrypt & decrypt simple ciphers like [A1z26](a1z26), [Atbash](atbash), [Caesar](caesar) or [Vigenere](vigenere).
